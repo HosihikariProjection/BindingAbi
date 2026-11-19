@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Hosihikari.Bindings.Abi;
+namespace Hosihikari.Binding.Abi;
 
 /// <summary>
 /// One entry of a returned map. String keys/values are borrowed UTF-8 buffers;

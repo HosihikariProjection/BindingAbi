@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Hosihikari.Bindings.Abi;
+namespace Hosihikari.Binding.Abi;
 
 /// <summary>
 /// Loads a BindingShim, validates its versioned function table, and owns the

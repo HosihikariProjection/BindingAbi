@@ -1,4 +1,4 @@
-# Hosihikari.Bindings.Abi
+# Hosihikari.Binding.Abi
 
 [English](README.md) | [简体中文](README.zh_hans.md)
 
@@ -6,10 +6,10 @@ The shared ABI layer for the Hosihikari projection: value types used by every bi
 
 ## Contents
 
-- `Hosihikari.Bindings.Abi.StringView` — borrowed UTF-8 buffer.
-- `Hosihikari.Bindings.Abi.ArrayView` — borrowed element array.
-- `Hosihikari.Bindings.Abi.SharedHandleData` / `SharedHandle` — `std::shared_ptr` projection and its releasable handle. `ToNative()` returns the raw shape so generated shims can pass the shared reference back as a `shared_ptr` or `weak_ptr` argument. Disposed handles are recycled from a per-thread pool, so a handle must not be used after `Dispose`.
-- `Hosihikari.Bindings.Abi.ShimLibrary` — loads a shim, checks the table version and size, keeps the native library alive, and exposes `GetLastError()` and `GetExport()`.
+- `Hosihikari.Binding.Abi.StringView` — borrowed UTF-8 buffer.
+- `Hosihikari.Binding.Abi.ArrayView` — borrowed element array.
+- `Hosihikari.Binding.Abi.SharedHandleData` / `SharedHandle` — `std::shared_ptr` projection and its releasable handle. `ToNative()` returns the raw shape so generated shims can pass the shared reference back as a `shared_ptr` or `weak_ptr` argument. Disposed handles are recycled from a per-thread pool, so a handle must not be used after `Dispose`.
+- `Hosihikari.Binding.Abi.ShimLibrary` — loads a shim, checks the table version and size, keeps the native library alive, and exposes `GetLastError()` and `GetExport()`.
 - `native/hosihikari_abi.h` — the matching C++ layout, export macro, and thread-local error boundary. It is also shipped inside the NuGet package.
 
 ## Layout contract
@@ -32,8 +32,8 @@ Binding shims include `hosihikari_abi.h` from their generated shim directory. `H
 ## Build
 
 ```shell
-dotnet build Hosihikari.Bindings.Abi.slnx -c Release
-dotnet pack src/Hosihikari.Bindings.Abi/Hosihikari.Bindings.Abi.csproj -c Release
+dotnet build Hosihikari.Binding.Abi.slnx -c Release
+dotnet pack src/Hosihikari.Binding.Abi/Hosihikari.Binding.Abi.csproj -c Release
 ```
 
 ## Licence

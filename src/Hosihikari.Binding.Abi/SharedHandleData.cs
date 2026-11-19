@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Hosihikari.Bindings.Abi;
+namespace Hosihikari.Binding.Abi;
 
 /// <summary>The raw return shape of a C++ shared_ptr projection.</summary>
 [StructLayout(LayoutKind.Sequential)]

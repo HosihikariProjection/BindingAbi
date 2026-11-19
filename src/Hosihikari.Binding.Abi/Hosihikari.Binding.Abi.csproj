@@ -5,12 +5,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <RootNamespace>Hosihikari.Bindings.Abi</RootNamespace>
-    <AssemblyName>Hosihikari.Bindings.Abi</AssemblyName>
+    <RootNamespace>Hosihikari.Binding.Abi</RootNamespace>
+    <AssemblyName>Hosihikari.Binding.Abi</AssemblyName>
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageId>Hosihikari.Bindings.Abi</PackageId>
+    <PackageId>Hosihikari.Binding.Abi</PackageId>
     <Version>0.3.1</Version>
     <Authors>Hosihikari</Authors>
     <Description>Shared C ABI value types and shim loader for Hosihikari binding surfaces.</Description>

@@ -1,4 +1,4 @@
-namespace Hosihikari.Bindings.Abi;
+namespace Hosihikari.Binding.Abi;
 
 /// <summary>
 /// Keeps one shared reference alive. <see cref="Target"/> is a borrowed address;

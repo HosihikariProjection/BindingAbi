@@ -20,9 +20,7 @@ public sealed unsafe class SharedHandle : IDisposable
     private delegate* unmanaged[Cdecl]<void*, void> _release;
     private SharedHandle? _next;
 
-    private SharedHandle()
-    {
-    }
+    private SharedHandle() { }
 
     public static SharedHandle? FromNative(SharedHandleData data)
     {
@@ -45,12 +43,13 @@ public sealed unsafe class SharedHandle : IDisposable
     public bool IsDisposed => _holder == 0;
 
     /// <summary>Returns the raw handle shape so the shim can borrow the shared reference.</summary>
-    public SharedHandleData ToNative() => new()
-    {
-        Holder = (void*)_holder,
-        Target = (void*)_target,
-        Release = _release,
-    };
+    public SharedHandleData ToNative() =>
+        new()
+        {
+            Holder = (void*)_holder,
+            Target = (void*)_target,
+            Release = _release,
+        };
 
     public void Dispose()
     {

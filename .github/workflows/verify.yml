@@ -13,7 +13,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: "10.0.x"
 
       - name: Build
         run: dotnet build Hosihikari.Binding.Abi.slnx -c Release
@@ -23,3 +23,9 @@ jobs:
 
       - name: Check native header
         run: test -f native/hosihikari_abi.h
+
+      - name: Formatting
+        run: |
+          dotnet format Hosihikari.Binding.Abi.slnx --verify-no-changes
+          pip install --quiet clang-format==19.1.7
+          clang-format --Werror --dry-run --style=file native/hosihikari_abi.h

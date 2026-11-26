@@ -20,33 +20,41 @@ public sealed unsafe class ShimLibrary
 
     public nint Table { get; }
 
-    public static ShimLibrary Load(string nativeLibraryPath, uint expectedVersion, uint expectedSize)
+    public static ShimLibrary Load(
+        string nativeLibraryPath,
+        uint expectedVersion,
+        uint expectedSize
+    )
     {
         var library = NativeLibrary.Load(nativeLibraryPath);
         try
         {
-            var getTable = (delegate* unmanaged[Cdecl]<void*>)NativeLibrary
-                .GetExport(library, "hosihikari_get_binding_table_v1");
-            var getLastError = (delegate* unmanaged[Cdecl]<byte*>)NativeLibrary
-                .GetExport(library, "hosihikari_get_last_error");
+            var getTable = (delegate* unmanaged[Cdecl]<void*>)
+                NativeLibrary.GetExport(library, "hosihikari_get_binding_table_v1");
+            var getLastError = (delegate* unmanaged[Cdecl]<byte*>)
+                NativeLibrary.GetExport(library, "hosihikari_get_last_error");
             var table = getTable();
             if (table is null)
             {
-                throw new InvalidOperationException("The BindingShim returned a null function table.");
+                throw new InvalidOperationException(
+                    "The BindingShim returned a null function table."
+                );
             }
 
             var version = *(uint*)table;
             if (version != expectedVersion)
             {
                 throw new InvalidOperationException(
-                    $"Unsupported BindingShim table version {version}; expected {expectedVersion}.");
+                    $"Unsupported BindingShim table version {version}; expected {expectedVersion}."
+                );
             }
 
             var size = *((uint*)table + 1);
             if (size != expectedSize)
             {
                 throw new InvalidOperationException(
-                    $"BindingShim table size mismatch: native {size}, managed {expectedSize}.");
+                    $"BindingShim table size mismatch: native {size}, managed {expectedSize}."
+                );
             }
 
             return new ShimLibrary(library, (nint)table, getLastError);

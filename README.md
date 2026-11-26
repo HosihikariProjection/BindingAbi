@@ -16,12 +16,12 @@ The shared ABI layer for the Hosihikari projection: value types used by every bi
 
 The managed structs and the C++ structs are checked independently only by size/version at load time. Any change to the field order, field types, or the table header requires a table version bump:
 
-| Native | Managed |
-|---|---|
-| `HosihikariStringView` | `StringView` |
-| `HosihikariArrayView` | `ArrayView` |
+| Native                   | Managed            |
+| ------------------------ | ------------------ |
+| `HosihikariStringView`   | `StringView`       |
+| `HosihikariArrayView`    | `ArrayView`        |
 | `HosihikariSharedHandle` | `SharedHandleData` |
-| `HosihikariMapEntry` | `MapEntry` |
+| `HosihikariMapEntry`     | `MapEntry`         |
 
 The table itself stays surface-specific: each Interop assembly generates its own `NativeMethods.Table` and passes `sizeof(Table)` to `ShimLibrary.Load`.
 

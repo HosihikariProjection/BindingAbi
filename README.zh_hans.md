@@ -16,12 +16,12 @@ Hosihikari 绑定的共享 ABI 层：各绑定垫片共用的值类型，以及�
 
 托管结构体与 C++ 结构体仅通过加载时的版本/大小检查间接校验。字段顺序、字段类型或表头变化必须提升表版本。
 
-| 原生 | 托管 |
-|---|---|
-| `HosihikariStringView` | `StringView` |
-| `HosihikariArrayView` | `ArrayView` |
+| 原生                     | 托管               |
+| ------------------------ | ------------------ |
+| `HosihikariStringView`   | `StringView`       |
+| `HosihikariArrayView`    | `ArrayView`        |
 | `HosihikariSharedHandle` | `SharedHandleData` |
-| `HosihikariMapEntry` | `MapEntry` |
+| `HosihikariMapEntry`     | `MapEntry`         |
 
 函数表本身仍按 surface 生成：每个 Interop 程序集拥有自己的 `NativeMethods.Table`，并把 `sizeof(Table)` 传给 `ShimLibrary.Load`。
 
